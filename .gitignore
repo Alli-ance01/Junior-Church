@@ -30,3 +30,6 @@ build/
 # Logs
 *.log
 logs/
+
+# Internal documentation (not for public GitHub)
+docs-internal/
