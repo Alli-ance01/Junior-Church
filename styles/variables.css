@@ -1,0 +1,317 @@
+/**
+ * RCCG Junior Church - Design System Variables
+ * 
+ * ARCHITECTURE: CSS Custom Properties for centralized design tokens
+ * WHY: Single source of truth for theming, easy maintenance, runtime updates
+ * LEARNING: Custom properties cascade and can be scoped to components
+ * 
+ * COLOR PSYCHOLOGY:
+ * - Each age group color chosen based on developmental psychology
+ * - RCCG brand colors (blue/gold) for trust and authority
+ * - Semantic colors for UI states
+ */
+
+:root {
+   /* ============================================
+     BRAND COLORS - RCCG Identity
+     ============================================ */
+   --color-rccg-blue: #004080;
+   /* Primary brand - trust, stability */
+   --color-rccg-blue-light: #0059B3;
+   /* Hover states, lighter variant */
+   --color-rccg-blue-dark: #002D5C;
+   /* Active states, deeper variant */
+   --color-rccg-gold: #FFD700;
+   /* Secondary brand - warmth, glory */
+   --color-rccg-gold-light: #FFE55C;
+   /* Lighter gold for backgrounds */
+   --color-rccg-gold-dark: #CCB000;
+   /* Darker gold for contrast */
+
+   /* ============================================
+     AGE GROUP COLORS - Developmental Psychology
+     ============================================ */
+
+   /* Nursery (0-5): Soft coral - nurturing, safe, gentle */
+   --color-age-nursery: #FF9A9A;
+   --color-age-nursery-light: #FFC7C7;
+   --color-age-nursery-dark: #E67373;
+
+   /* Beginners (6-8): Bright yellow - energetic, joyful, creative */
+   --color-age-beginners: #FFB84D;
+   --color-age-beginners-light: #FFD699;
+   --color-age-beginners-dark: #E69A2E;
+
+   /* Juniors (9-12): Turquoise - adventurous, confident, growing */
+   --color-age-juniors: #20B2AA;
+   --color-age-juniors-light: #5FCFC8;
+   --color-age-juniors-dark: #178F88;
+
+   /* Intermediates (13-15): Purple - transitional, thoughtful, maturing */
+   --color-age-intermediates: #9370DB;
+   --color-age-intermediates-light: #B89EE8;
+   --color-age-intermediates-dark: #7551C8;
+
+   /* Seniors (16-19): Royal blue - leadership, maturity, wisdom */
+   --color-age-seniors: #4169E1;
+   --color-age-seniors-light: #6A8AEA;
+   --color-age-seniors-dark: #2D4DB8;
+
+   /* ============================================
+     SEMANTIC COLORS - UI States
+     ============================================ */
+   --color-success: #10B981;
+   /* Green - confirmations, success states */
+   --color-warning: #F59E0B;
+   /* Amber - cautions, alerts */
+   --color-error: #EF4444;
+   /* Red - errors, destructive actions */
+   --color-info: #3B82F6;
+   /* Blue - informational messages */
+
+   /* ============================================
+     NEUTRAL COLORS - Typography & Backgrounds
+     ============================================ */
+   --color-white: #FFFFFF;
+   --color-gray-50: #F9FAFB;
+   /* Lightest background */
+   --color-gray-100: #F3F4F6;
+   /* Card backgrounds */
+   --color-gray-200: #E5E7EB;
+   /* Borders */
+   --color-gray-300: #D1D5DB;
+   /* Disabled states */
+   --color-gray-400: #9CA3AF;
+   /* Placeholder text */
+   --color-gray-500: #6B7280;
+   /* FIXED: Darker for better contrast */
+   --color-gray-600: #374151;
+   /* FIXED: Much darker for body text */
+   --color-gray-700: #1F2937;
+   /* FIXED: Very dark for headings */
+   --color-gray-800: #111827;
+   /* FIXED: Almost black */
+   --color-gray-900: #000000;
+   /* FIXED: True black for maximum contrast */
+   --color-black: #000000;
+
+   /* ============================================
+     TYPOGRAPHY - Font Families
+     ============================================ */
+
+   /* Montserrat: Modern, professional, geometric - perfect for RCCG formality */
+   --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+   /* Open Sans: Highly legible, warm, approachable - excellent body text */
+   --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+   /* Nunito: Rounded, friendly, playful - for children's sections */
+   --font-fun: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+   /* System font fallback stack for performance */
+   --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+   /* ============================================
+     TYPOGRAPHY - Modular Scale (1.25 ratio)
+     WHY: Creates harmonious, predictable rhythm
+     ============================================ */
+   --font-size-xs: 0.75rem;
+   /* 12px - fine print, labels */
+   --font-size-sm: 0.875rem;
+   /* 14px - small text */
+   --font-size-base: 1rem;
+   /* 16px - base body text */
+   --font-size-lg: 1.125rem;
+   /* 18px - large body text */
+   --font-size-xl: 1.25rem;
+   /* 20px - small headings */
+   --font-size-2xl: 1.563rem;
+   /* 25px - medium headings */
+   --font-size-3xl: 1.953rem;
+   /* 31px - large headings */
+   --font-size-4xl: 2.441rem;
+   /* 39px - extra large headings */
+   --font-size-5xl: 3.052rem;
+   /* 49px - hero headings */
+
+   /* Font weights */
+   --font-weight-normal: 400;
+   --font-weight-medium: 500;
+   --font-weight-semibold: 600;
+   --font-weight-bold: 700;
+   --font-weight-extrabold: 800;
+
+   /* Line heights - optimized for readability */
+   --line-height-tight: 1.25;
+   /* Headings */
+   --line-height-snug: 1.375;
+   /* Large text */
+   --line-height-normal: 1.5;
+   /* Body text */
+   --line-height-relaxed: 1.625;
+   /* Comfortable reading */
+   --line-height-loose: 2;
+   /* Spacious text */
+
+   /* ============================================
+     SPACING SYSTEM - 4px Baseline Grid
+     WHY: Consistent rhythm, predictable layouts
+     USAGE: margin, padding, gap
+     ============================================ */
+   --space-unit: 0.25rem;
+   /* 4px - base unit */
+   --space-1: calc(var(--space-unit) * 1);
+   /* 4px */
+   --space-2: calc(var(--space-unit) * 2);
+   /* 8px */
+   --space-3: calc(var(--space-unit) * 3);
+   /* 12px */
+   --space-4: calc(var(--space-unit) * 4);
+   /* 16px */
+   --space-5: calc(var(--space-unit) * 5);
+   /* 20px */
+   --space-6: calc(var(--space-unit) * 6);
+   /* 24px */
+   --space-8: calc(var(--space-unit) * 8);
+   /* 32px */
+   --space-10: calc(var(--space-unit) * 10);
+   /* 40px */
+   --space-12: calc(var(--space-unit) * 12);
+   /* 48px */
+   --space-16: calc(var(--space-unit) * 16);
+   /* 64px */
+   --space-20: calc(var(--space-unit) * 20);
+   /* 80px */
+   --space-24: calc(var(--space-unit) * 24);
+   /* 96px */
+   --space-32: calc(var(--space-unit) * 32);
+   /* 128px */
+
+   /* ============================================
+     BREAKPOINTS - Mobile-First Responsive
+     ============================================ */
+   --breakpoint-sm: 640px;
+   /* Small devices */
+   --breakpoint-md: 768px;
+   /* Tablets */
+   --breakpoint-lg: 1024px;
+   /* Desktop */
+   --breakpoint-xl: 1280px;
+   /* Large desktop */
+   --breakpoint-2xl: 1536px;
+   /* Extra large screens */
+
+   /* Container max-widths */
+   --container-sm: 640px;
+   --container-md: 768px;
+   --container-lg: 1024px;
+   --container-xl: 1280px;
+
+   /* ============================================
+     SHADOWS - Elevation System
+     WHY: Creates depth hierarchy without harsh borders
+     ============================================ */
+   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+   /* Focus shadow for accessibility */
+   --shadow-focus: 0 0 0 3px rgba(0, 64, 128, 0.4);
+
+   /* ============================================
+     BORDER RADIUS - Roundness Scale
+     ============================================ */
+   --radius-none: 0;
+   --radius-sm: 0.125rem;
+   /* 2px - subtle */
+   --radius-md: 0.375rem;
+   /* 6px - cards, buttons */
+   --radius-lg: 0.5rem;
+   /* 8px - larger cards */
+   --radius-xl: 0.75rem;
+   /* 12px - prominent elements */
+   --radius-2xl: 1rem;
+   /* 16px - hero sections */
+   --radius-full: 9999px;
+   /* Circular - badges, avatars */
+
+   /* ============================================
+     TRANSITIONS & ANIMATIONS
+     WHY: Consistent, performant motion
+     ============================================ */
+   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+   --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+   /* Easing functions */
+   --ease-in: cubic-bezier(0.4, 0, 1, 1);
+   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+   /* ============================================
+     Z-INDEX SCALE - Stacking Context
+     WHY: Prevents z-index chaos, clear hierarchy
+     ============================================ */
+   --z-base: 0;
+   --z-dropdown: 1000;
+   --z-sticky: 1100;
+   --z-fixed: 1200;
+   --z-modal-backdrop: 1300;
+   --z-modal: 1400;
+   --z-popover: 1500;
+   --z-tooltip: 1600;
+
+   /* ============================================
+     ACCESSIBILITY - Touch Targets & Focus
+     ============================================ */
+   --touch-target-min: 44px;
+   /* WCAG minimum tap target */
+   --focus-outline-width: 3px;
+   --focus-outline-offset: 2px;
+
+   /* ============================================
+     GRID & LAYOUT
+     ============================================ */
+   --grid-columns: 12;
+   /* 12-column grid system */
+   --gutter: var(--space-6);
+   /* 24px default gutter */
+}
+
+/* ============================================
+   DARK MODE FOUNDATION
+   WHY: Forward-thinking, better for some users
+   NOTE: Optional for Phase 1, prepared for Phase 2
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+   :root {
+      /* Override neutral colors for dark mode */
+      --color-gray-50: #1F2937;
+      --color-gray-100: #374151;
+      --color-gray-200: #4B5563;
+      --color-gray-600: #D1D5DB;
+      --color-gray-700: #E5E7EB;
+      --color-gray-800: #F3F4F6;
+      --color-gray-900: #F9FAFB;
+   }
+}
+
+/* ============================================
+   PRINT MODE VARIABLES
+   WHY: Schedules and events need to print well
+   ============================================ */
+@media print {
+   :root {
+      /* Simplify colors for print */
+      --color-rccg-blue: #000000;
+      --color-rccg-gold: #666666;
+
+      /* Remove shadows for cleaner print */
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: none;
+   }
+}

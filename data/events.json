@@ -1,0 +1,97 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Children's Sunday Service",
+      "date": "2025-12-14",
+      "time": "09:00",
+      "ageGroups": [
+        "all"
+      ],
+      "description": "Join us for our weekly Sunday service filled with worship, Bible stories, and fun activities for all age groups.",
+      "location": "Junior Church Main Hall",
+      "image": "assets/images/placeholder.svg",
+      "badge": ""
+    },
+    {
+      "id": 2,
+      "title": "End of Year Celebration",
+      "date": "2025-12-21",
+      "time": "10:00",
+      "ageGroups": [
+        "all"
+      ],
+      "description": "Celebrate the year's achievements with drama presentations, award ceremonies, refreshments, and special performances from all departments!",
+      "location": "Church Auditorium",
+      "image": "assets/images/placeholder.svg",
+      "badge": "SPECIAL"
+    },
+    {
+      "id": 3,
+      "title": "Nursery Storytime",
+      "date": "2025-12-18",
+      "time": "15:00",
+      "ageGroups": [
+        "0-5"
+      ],
+      "description": "Special interactive Bible story session for our youngest members, with songs, crafts, and snack time.",
+      "location": "Nursery Room",
+      "image": "assets/images/placeholder.svg",
+      "badge": ""
+    },
+    {
+      "id": 4,
+      "title": "Youth Leadership Workshop",
+      "date": "2025-12-28",
+      "time": "14:00",
+      "ageGroups": [
+        "16-19"
+      ],
+      "description": "Leadership skills training, biblical principles of servanthood, and practical ministry experience for seniors preparing for adult Christian service.",
+      "location": "Conference Room",
+      "image": "assets/images/placeholder.svg",
+      "badge": "NEW"
+    },
+    {
+      "id": 5,
+      "title": "Family Fun Day",
+      "date": "2026-01-11",
+      "time": "11:00",
+      "ageGroups": [
+        "all"
+      ],
+      "description": "A day of games, sports, face painting, and family bonding. Parents are encouraged to join their children for this special outdoor event!",
+      "location": "Church Grounds",
+      "image": "assets/images/placeholder.svg",
+      "badge": ""
+    },
+    {
+      "id": 6,
+      "title": "Scripture Memorization Challenge",
+      "date": "2026-01-05",
+      "time": "09:30",
+      "ageGroups": [
+        "6-8",
+        "9-12"
+      ],
+      "description": "Monthly memory verse competition with exciting prizes. This month's theme: Psalms of Praise!",
+      "location": "Junior Church Main Hall",
+      "image": "assets/images/placeholder.svg",
+      "badge": ""
+    },
+    {
+      "id": 7,
+      "title": "Teen Talk: Navigating Social Media",
+      "date": "2026-01-15",
+      "time": "16:00",
+      "ageGroups": [
+        "13-15",
+        "16-19"
+      ],
+      "description": "Open discussion about social media challenges, online safety, and maintaining Christian values in the digital age.",
+      "location": "Youth Center",
+      "image": "assets/images/placeholder.svg",
+      "badge": ""
+    }
+  ]
+}

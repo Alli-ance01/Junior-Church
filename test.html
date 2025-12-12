@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test - RCCG Junior Church</title>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #ccc;
+        }
+
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .pass {
+            background: #10B981;
+            color: white;
+        }
+
+        .fail {
+            background: #EF4444;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 CSS Loading Test</h1>
+    <p>This page tests if CSS files are loading correctly.</p>
+
+    <div class="test-section">
+        <h2>Test 1: Variables Loaded?</h2>
+        <div id="test1" class="test-result">Testing...</div>
+        <p style="color: var(--color-rccg-blue);">This text should be RCCG blue (#004080)</p>
+        <p style="color: var(--color-rccg-gold);">This text should be RCCG gold (#FFD700)</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Hero Section Styles</h2>
+        <div class="hero" style="padding: 40px;">
+            <h1 class="hero__title">This should be WHITE text</h1>
+            <p class="hero__subtitle">This should be GOLD/LIGHT text</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Utility Classes</h2>
+        <p class="text-rccg-blue">This should be blue</p>
+        <p class="text-rccg-gold">This should be gold</p>
+        <p class="text-white bg-rccg-blue" style="padding: 10px;">White on blue background</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Console Check</h2>
+        <p>Press F12 → Console. You should see:</p>
+        <pre style="background: #f4f4f4; padding: 10px;">
+✅ All CSS tests passed
+        </pre>
+    </div>
+
+    <script>
+        // Test if CSS variables are loaded
+        const root = document.documentElement;
+        const blueColor = getComputedStyle(root).getPropertyValue('--color-rccg-blue').trim();
+        const test1 = document.getElementById('test1');
+
+        if (blueColor === '#004080') {
+            test1.textContent = '✅ PASS: CSS Variables Loaded!';
+            test1.className = 'test-result pass';
+            console.log('✅ All CSS tests passed');
+            console.log('Variables loaded:', {
+                blue: blueColor,
+                gold: getComputedStyle(root).getPropertyValue('--color-rccg-gold').trim()
+            });
+        } else {
+            test1.textContent = '❌ FAIL: CSS Variables NOT Loaded!';
+            test1.className = 'test-result fail';
+            console.error('❌ CSS Variables NOT loading!');
+            console.error('Expected: #004080, Got:', blueColor);
+        }
+
+        // Test hero colors
+        const heroTitle = document.querySelector('.hero__title');
+        if (heroTitle) {
+            const titleColor = getComputedStyle(heroTitle).color;
+            console.log('Hero title color:', titleColor);
+            if (titleColor.includes('255, 255, 255') || titleColor.includes('rgb(255, 255, 255)')) {
+                console.log('✅ Hero text is WHITE');
+            } else {
+                console.error('❌ Hero text is NOT white! Color:', titleColor);
+            }
+        }
+    </script>
+</body>
+
+</html>

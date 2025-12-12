@@ -1,0 +1,321 @@
+/**
+ * RCCG Junior Church - Modern CSS Reset
+ * 
+ * ARCHITECTURE: Opinionated reset for consistent baseline
+ * WHY NOT NORMALIZE.CSS: We want a clean slate, not browser defaults
+ * PHILOSOPHY: Remove inconsistencies, establish sensible defaults
+ * 
+ * KEY DIFFERENCES FROM NORMALIZE:
+ * - More aggressive (removes margins, sets box-sizing globally)
+ * - Modern focus management (focus-visible)
+ * - Accessibility-first (reduced motion support)
+ * - Better developer experience (intuitive defaults)
+ */
+
+/* ============================================
+   BOX SIZING - Better Box Model
+   WHY: Padding/border included in width calculation
+   LEARNING: Inheritance pattern allows component overrides
+   ============================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ============================================
+   MARGIN RESET - Consistent Spacing Control
+   WHY: Removes unpredictable default margins
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   ROOT & BODY - Foundation
+   ============================================ */
+html {
+    /* Smooth scrolling for anchor links (respects reduced motion) */
+    scroll-behavior: smooth;
+
+    /* Prevent text size adjustment on orientation change (iOS) */
+    -webkit-text-size-adjust: 100%;
+
+    /* Better font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    /* Base typography from design system */
+    font-family: var(--font-body, sans-serif);
+    font-size: var(--font-size-base, 1rem);
+    line-height: var(--line-height-normal, 1.5);
+    color: var(--color-gray-900, #111827);
+    /* Very dark text for maximum readability */
+    background-color: var(--color-white, #ffffff);
+
+    /* Minimum height for short pages */
+    min-height: 100vh;
+
+    /* Better text rendering */
+    text-rendering: optimizeSpeed;
+}
+
+/* ============================================
+   HEADINGS - Consistent Typography
+   WHY: Remove default sizes, use design system scale
+   ============================================ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading, sans-serif);
+    font-weight: var(--font-weight-bold, 700);
+    line-height: var(--line-height-tight, 1.25);
+    color: var(--color-black, #000000);
+    /* True black for headings */
+}
+
+/* ============================================
+   LISTS - Clean Slate
+   WHY: Custom styling in components
+   ============================================ */
+ul,
+ol {
+    list-style: none;
+}
+
+/* ============================================
+   MEDIA - Responsive Images & Video
+   WHY: Prevent overflow, maintain aspect ratio
+   ============================================ */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================
+   FORM ELEMENTS - Consistent Styling
+   ============================================ */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    /* Inherit typography from parent */
+    color: inherit;
+}
+
+/* Remove default button styles */
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Text inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    /* Remove default appearance for custom styling */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* ============================================
+   LINKS - Clean Default Styles
+   ============================================ */
+a {
+    color: var(--color-rccg-blue, #004080);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   FOCUS MANAGEMENT - Modern Accessibility
+   WHY: Only show focus ring for keyboard navigation
+   LEARNING: :focus-visible is superior to :focus
+   ============================================ */
+
+/* Remove default focus outline (we'll add custom ones) */
+:focus {
+    outline: none;
+}
+
+/* Show custom focus ring ONLY for keyboard navigation */
+:focus-visible {
+    outline: var(--focus-outline-width, 3px) solid var(--color-rccg-blue, #004080);
+    outline-offset: var(--focus-outline-offset, 2px);
+    box-shadow: var(--shadow-focus);
+}
+
+/* ============================================
+   INTERACTIVE ELEMENTS - Better UX
+   ============================================ */
+
+/* Make interactive elements obvious */
+button,
+a,
+input[type="submit"],
+input[type="button"],
+label[for],
+select {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Disabled states */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ============================================
+   TEXT SELECTION - Brand Colors
+   ============================================ */
+::selection {
+    background-color: var(--color-rccg-gold-light, #FFE55C);
+    color: var(--color-gray-900, #111827);
+}
+
+::-moz-selection {
+    background-color: var(--color-rccg-gold-light, #FFE55C);
+    color: var(--color-gray-900, #111827);
+}
+
+/* ============================================
+   TABLES - Better Defaults
+   ============================================ */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+}
+
+/* ============================================
+   ACCESSIBILITY - Reduced Motion Support
+   WHY: Respects user preferences for motion sensitivity
+   WCAG 2.1 Success Criterion 2.3.3 (AAA)
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   HIDDEN ELEMENTS - Accessibility Helpers
+   ============================================ */
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Skip to main content link (for keyboard navigation) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-rccg-blue, #004080);
+    color: var(--color-white, #ffffff);
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+    text-decoration: none;
+    z-index: var(--z-modal, 1400);
+    transition: top var(--transition-fast, 150ms);
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ============================================
+   PRINT STYLES - Better Printing
+   WHY: Schedules and events need to print cleanly
+   ============================================ */
+@media print {
+
+    /* Remove unnecessary elements */
+    nav,
+    aside,
+    footer,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Optimize typography for print */
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000000;
+        background: #ffffff;
+    }
+
+    /* Prevent page breaks inside elements */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    img,
+    table,
+    figure {
+        page-break-inside: avoid;
+    }
+
+    /* Show link URLs in print */
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666666;
+    }
+
+    /* Remove box shadows for cleaner print */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}

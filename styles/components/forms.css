@@ -1,0 +1,348 @@
+/**
+ * RCCG Junior Church - Form Component
+ * 
+ * ARCHITECTURE: Accessible form elements with validation states
+ * ACCESSIBILITY: Labels, error messages, ARIA attributes
+ * 
+ * BEM STRUCTURE:
+ * .form (block)
+ * .form__group, .form__label, .form__input, .form__error (elements)
+ * .form__input--error, .form__input--success (modifiers)
+ */
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+
+.form {
+    width: 100%;
+    max-width: 600px;
+}
+
+.form--wide {
+    max-width: 800px;
+}
+
+/* ============================================
+   FORM GROUP (Label + Input + Error)
+   ============================================ */
+
+.form__group {
+    margin-bottom: var(--space-5);
+}
+
+.form__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-700);
+    margin-bottom: var(--space-2);
+}
+
+.form__label--required::after {
+    content: ' *';
+    color: var(--color-error);
+}
+
+.form__helper {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-gray-500);
+    margin-top: var(--space-1);
+}
+
+/* ============================================
+   TEXT INPUTS & TEXTAREA
+   ============================================ */
+
+.form__input,
+.form__textarea,
+.form__select {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-gray-700);
+    background-color: var(--color-white);
+    border: 2px solid var(--color-gray-300);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    transition: all var(--transition-fast);
+
+    /* Accessibility: Minimum touch target */
+    min-height: var(--touch-target-min);
+}
+
+.form__input:hover,
+.form__textarea:hover,
+.form__select:hover {
+    border-color: var(--color-gray-400);
+}
+
+.form__input:focus,
+.form__textarea:focus,
+.form__select:focus {
+    outline: none;
+    border-color: var(--color-rccg-blue);
+    box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.1);
+}
+
+.form__textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: var(--line-height-relaxed);
+}
+
+/* ============================================
+   PLACEHOLDER STYLES
+   ============================================ */
+
+.form__input::placeholder,
+.form__textarea::placeholder {
+    color: var(--color-gray-400);
+    opacity: 1;
+}
+
+/* ============================================
+   VALIDATION STATES
+   ============================================ */
+
+/* Error state */
+.form__input--error,
+.form__textarea--error,
+.form__select--error {
+    border-color: var(--color-error);
+}
+
+.form__input--error:focus,
+.form__textarea--error:focus,
+.form__select--error:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form__error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-2);
+}
+
+.form__error-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Success state */
+.form__input--success,
+.form__textarea--success,
+.form__select--success {
+    border-color: var(--color-success);
+}
+
+.form__input--success:focus,
+.form__textarea--success:focus,
+.form__select--success:focus {
+    border-color: var(--color-success);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form__success {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-success);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-2);
+}
+
+/* ============================================
+   DISABLED STATE
+   ============================================ */
+
+.form__input:disabled,
+.form__textarea:disabled,
+.form__select:disabled {
+    background-color: var(--color-gray-100);
+    border-color: var(--color-gray-300);
+    color: var(--color-gray-500);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ============================================
+   SELECT DROPDOWN
+   ============================================ */
+
+.form__select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%234B5563' d='M4.427 6.427l3.573 3.573 3.573-3.573 1.06 1.06L8 12.12 3.367 7.487z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-3) center;
+    padding-right: var(--space-10);
+}
+
+/* ============================================
+   CHECKBOX & RADIO
+   ============================================ */
+
+.form__checkbox-group,
+.form__radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.form__checkbox,
+.form__radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+    user-select: none;
+}
+
+.form__checkbox-input,
+.form__radio-input {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-gray-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+
+    /* Reset default appearance */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.form__radio-input {
+    border-radius: 50%;
+}
+
+.form__checkbox-input:hover,
+.form__radio-input:hover {
+    border-color: var(--color-rccg-blue);
+}
+
+.form__checkbox-input:focus,
+.form__radio-input:focus {
+    outline: none;
+    border-color: var(--color-rccg-blue);
+    box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.1);
+}
+
+.form__checkbox-input:checked,
+.form__radio-input:checked {
+    background-color: var(--color-rccg-blue);
+    border-color: var(--color-rccg-blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.form__radio-input:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E");
+}
+
+.form__checkbox-label,
+.form__radio-label {
+    font-size: var(--font-size-base);
+    color: var(--color-gray-700);
+    cursor: pointer;
+}
+
+/* ============================================
+   INPUT GROUPS (Icon + Input)
+   ============================================ */
+
+.form__input-group {
+    position: relative;
+}
+
+.form__input-icon {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--color-gray-400);
+    pointer-events: none;
+}
+
+.form__input-group .form__input {
+    padding-left: var(--space-10);
+}
+
+/* ============================================
+   FORM ACTIONS
+   ============================================ */
+
+.form__actions {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    flex-direction: column;
+}
+
+@media (min-width: 640px) {
+    .form__actions {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================
+   FORM SECTIONS
+   ============================================ */
+
+.form__section {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.form__section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.form__section-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-800);
+    margin-bottom: var(--space-4);
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .form__actions {
+        display: none !important;
+    }
+
+    .form__input,
+    .form__textarea,
+    .form__select {
+        border: none;
+        padding: var(--space-1) 0;
+        background: transparent;
+    }
+
+    .form__input:focus,
+    .form__textarea:focus,
+    .form__select:focus {
+        box-shadow: none;
+    }
+}

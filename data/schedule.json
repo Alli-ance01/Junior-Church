@@ -1,0 +1,117 @@
+{
+    "schedule": {
+        "sunday": {
+            "nursery": {
+                "time": "09:00 - 10:30",
+                "activities": [
+                    "Storytime",
+                    "Songs & Rhymes",
+                    "Creative Play",
+                    "Snack Time"
+                ]
+            },
+            "beginners": {
+                "time": "09:00 - 10:30",
+                "activities": [
+                    "Opening Worship",
+                    "Bible Story",
+                    "Memory Verse",
+                    "Craft Activity",
+                    "Closing Prayer"
+                ]
+            },
+            "juniors": {
+                "time": "09:00 - 10:30",
+                "activities": [
+                    "Worship & Praise",
+                    "Bible Lesson",
+                    "Group Discussion",
+                    "Application Activity",
+                    "Prayer"
+                ]
+            },
+            "intermediates": {
+                "time": "09:00 - 10:30",
+                "activities": [
+                    "Contemporary Worship",
+                    "Bible Study",
+                    "Life Application",
+                    "Small Group Discussion",
+                    "Closing"
+                ]
+            },
+            "seniors": {
+                "time": "09:00 - 10:30",
+                "activities": [
+                    "Worship",
+                    "Theological Study",
+                    "Testimonies",
+                    "Leadership Training",
+                    "Prayer & Fellowship"
+                ]
+            }
+        },
+        "weeklyPrograms": [
+            {
+                "name": "Midweek Bible Study",
+                "day": "Wednesday",
+                "time": "17:00 - 18:30",
+                "ageGroups": [
+                    "9-12",
+                    "13-15",
+                    "16-19"
+                ],
+                "description": "In-depth study of God's Word with age-appropriate teaching for each group."
+            },
+            {
+                "name": "Nursery & Beginners Playgroup",
+                "day": "Saturday",
+                "time": "15:00 - 16:30",
+                "ageGroups": [
+                    "0-5",
+                    "6-8"
+                ],
+                "description": "Fun-filled afternoon of games, stories, and Christian fellowship for our youngest members."
+            },
+            {
+                "name": "Youth Prayer Meeting",
+                "day": "Friday",
+                "time": "18:00 - 19:00",
+                "ageGroups": [
+                    "13-15",
+                    "16-19"
+                ],
+                "description": "Dedicated prayer time for teenagers to seek God's guidance and intercede for others."
+            },
+            {
+                "name": "Drama & Creative Arts Rehearsal",
+                "day": "Thursday",
+                "time": "16:00 - 17:30",
+                "ageGroups": [
+                    "all"
+                ],
+                "description": "Weekly practice for our drama team, dance ministry, and creative arts presentations."
+            }
+        ],
+        "monthlyEvents": [
+            {
+                "name": "First Sunday Children's Dedication",
+                "frequency": "First Sunday of every month",
+                "time": "During Main Service",
+                "description": "Parents can bring their children for dedication during the main church service."
+            },
+            {
+                "name": "Last Sunday Awards & Recognition",
+                "frequency": "Last Sunday of every month",
+                "time": "During Junior Church Service",
+                "description": "Celebrating achievements in attendance, scripture memorization, and good behavior."
+            },
+            {
+                "name": "Parents' Meeting",
+                "frequency": "Second Saturday of every month",
+                "time": "14:00 - 15:30",
+                "description": "Updates, feedback sessions, and collaboration between teachers and parents."
+            }
+        ]
+    }
+}

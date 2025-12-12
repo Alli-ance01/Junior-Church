@@ -1,0 +1,84 @@
+{
+    "team": [
+        {
+            "id": 1,
+            "name": "Pastor David Adeyemi",
+            "role": "Junior Church Superintendent",
+            "ageGroup": "all",
+            "bio": "Pastor David has served in children's ministry for over 15 years, with a passion for raising godly children who love the Word of God.",
+            "photo": "assets/images/team/pastor-david.jpg",
+            "email": "david.adeyemi@rccgalmighty.org.ng",
+            "phone": "+234 123 456 7890"
+        },
+        {
+            "id": 2,
+            "name": "Sister Grace Okafor",
+            "role": "Nursery Coordinator",
+            "ageGroup": "0-5",
+            "bio": "Sister Grace brings warmth and creativity to our nursery department, creating a safe and nurturing environment for our youngest members.",
+            "photo": "assets/images/team/grace-okafor.jpg",
+            "email": "grace.okafor@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 3,
+            "name": "Brother Emmanuel Nwosu",
+            "role": "Beginners Coordinator",
+            "ageGroup": "6-8",
+            "bio": "Brother Emmanuel's energetic teaching style keeps young learners engaged while building strong biblical foundations.",
+            "photo": "assets/images/team/emmanuel-nwosu.jpg",
+            "email": "emmanuel.nwosu@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 4,
+            "name": "Sister Faith Oluwole",
+            "role": "Juniors Coordinator",
+            "ageGroup": "9-12",
+            "bio": "Sister Faith specializes in helping preteens navigate their growing faith with practical, real-world applications of biblical principles.",
+            "photo": "assets/images/team/faith-oluwole.jpg",
+            "email": "faith.oluwole@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 5,
+            "name": "Brother Samuel Akinola",
+            "role": "Intermediates Coordinator",
+            "ageGroup": "13-15",
+            "bio": "Brother Samuel connects with teenagers through relevant teaching that addresses the unique challenges of adolescence.",
+            "photo": "assets/images/team/samuel-akinola.jpg",
+            "email": "samuel.akinola@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 6,
+            "name": "Sister Joy Daniels",
+            "role": "Seniors Coordinator",
+            "ageGroup": "16-19",
+            "bio": "Sister Joy mentors young adults, preparing them for leadership roles in the church and society through biblical discipleship.",
+            "photo": "assets/images/team/joy-daniels.jpg",
+            "email": "joy.daniels@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 7,
+            "name": "Sister Mercy Eze",
+            "role": "Music & Worship Leader",
+            "ageGroup": "all",
+            "bio": "Sister Mercy leads our children in spirit-filled worship, teaching them to express their love for God through music.",
+            "photo": "assets/images/team/mercy-eze.jpg",
+            "email": "mercy.eze@rccgalmighty.org.ng",
+            "phone": ""
+        },
+        {
+            "id": 8,
+            "name": "Brother Paul Okonkwo",
+            "role": "Creative Arts Director",
+            "ageGroup": "all",
+            "bio": "Brother Paul oversees drama, dance, and creative expression, helping children discover and use their God-given talents.",
+            "photo": "assets/images/team/paul-okonkwo.jpg",
+            "email": "paul.okonkwo@rccgalmighty.org.ng",
+            "phone": ""
+        }
+    ]
+}

@@ -1,0 +1,710 @@
+/**
+ * RCCG Junior Church - Main Stylesheet
+ * 
+ * ARCHITECTURE: Global styles, layout system, utility classes
+ * BEM METHODOLOGY: .block__element--modifier
+ * MOBILE-FIRST: Base styles for mobile, enhanced for larger screens
+ * 
+ * INTEGRATION: 
+ * - Requires variables.css (design tokens)
+ * - Requires reset.css (baseline normalization)
+ * - Components in /components/*.css
+ */
+
+/* ============================================
+   GLOBAL TYPOGRAPHY
+   ============================================ */
+
+h1 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-6);
+}
+
+h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-5);
+}
+
+h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-4);
+}
+
+h4 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-3);
+}
+
+h5 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-3);
+}
+
+h6 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-2);
+}
+
+p {
+    margin-bottom: var(--space-4);
+    color: var(--color-black);
+    /* BLACK for all paragraphs */
+}
+
+/* ============================================
+   LAYOUT SYSTEM - Container & Grid
+   ============================================ */
+
+/* Container: Centers content with max-width */
+.container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+/* Responsive max-widths */
+@media (min-width: 640px) {
+    .container {
+        max-width: var(--container-sm);
+        padding-left: var(--space-6);
+        padding-right: var(--space-6);
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: var(--container-md);
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: var(--container-lg);
+        padding-left: var(--space-8);
+        padding-right: var(--space-8);
+    }
+}
+
+@media (min-width: 1280px) {
+    .container {
+        max-width: var(--container-xl);
+    }
+}
+
+/* Full-width sections */
+.section {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding-top: var(--space-16);
+        padding-bottom: var(--space-16);
+    }
+}
+
+@media (min-width: 1024px) {
+    .section {
+        padding-top: var(--space-20);
+        padding-bottom: var(--space-20);
+    }
+}
+
+/* ============================================
+   GRID SYSTEM - Responsive Layouts
+   LEARNING: CSS Grid > traditional column systems
+   ============================================ */
+
+.grid {
+    display: grid;
+    gap: var(--gutter);
+}
+
+/* Auto-fit columns: responsive without media queries */
+.grid--auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Specific column counts (mobile-first) */
+.grid--2 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .grid--2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.grid--3 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+    .grid--3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid--3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.grid--4 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+    .grid--4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid--4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Gap utilities */
+.gap-sm {
+    gap: var(--space-2);
+}
+
+.gap-md {
+    gap: var(--space-4);
+}
+
+.gap-lg {
+    gap: var(--space-6);
+}
+
+.gap-xl {
+    gap: var(--space-8);
+}
+
+/* ============================================
+   FLEXBOX UTILITIES
+   ============================================ */
+
+.flex {
+    display: flex;
+}
+
+.flex--center {
+    justify-content: center;
+    align-items: center;
+}
+
+.flex--between {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex--column {
+    flex-direction: column;
+}
+
+.flex--wrap {
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   SPACING UTILITIES
+   WHY: Quick layout adjustments without custom CSS
+   ============================================ */
+
+/* Margin utilities */
+.mt-1 {
+    margin-top: var(--space-1);
+}
+
+.mt-2 {
+    margin-top: var(--space-2);
+}
+
+.mt-3 {
+    margin-top: var(--space-3);
+}
+
+.mt-4 {
+    margin-top: var(--space-4);
+}
+
+.mt-6 {
+    margin-top: var(--space-6);
+}
+
+.mt-8 {
+    margin-top: var(--space-8);
+}
+
+.mt-12 {
+    margin-top: var(--space-12);
+}
+
+.mb-1 {
+    margin-bottom: var(--space-1);
+}
+
+.mb-2 {
+    margin-bottom: var(--space-2);
+}
+
+.mb-3 {
+    margin-bottom: var(--space-3);
+}
+
+.mb-4 {
+    margin-bottom: var(--space-4);
+}
+
+.mb-6 {
+    margin-bottom: var(--space-6);
+}
+
+.mb-8 {
+    margin-bottom: var(--space-8);
+}
+
+.mb-12 {
+    margin-bottom: var(--space-12);
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Padding utilities */
+.p-2 {
+    padding: var(--space-2);
+}
+
+.p-4 {
+    padding: var(--space-4);
+}
+
+.p-6 {
+    padding: var(--space-6);
+}
+
+.p-8 {
+    padding: var(--space-8);
+}
+
+.px-4 {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+.px-6 {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+}
+
+.py-4 {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+.py-6 {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+}
+
+.py-8 {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+}
+
+.py-12 {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-medium {
+    font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-base {
+    font-size: var(--font-size-base);
+}
+
+.text-lg {
+    font-size: var(--font-size-lg);
+}
+
+.text-xl {
+    font-size: var(--font-size-xl);
+}
+
+/* ============================================
+   COLOR UTILITIES
+   ============================================ */
+
+/* Text colors */
+.text-rccg-blue {
+    color: var(--color-rccg-blue);
+}
+
+.text-rccg-gold {
+    color: var(--color-rccg-gold);
+}
+
+.text-gray-600 {
+    color: var(--color-gray-800);
+    /* Darker for visibility */
+}
+
+.text-gray-700 {
+    color: var(--color-gray-900);
+    /* Very dark for headings */
+}
+
+.text-gray-800 {
+    color: var(--color-black);
+    /* Black for maximum contrast */
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+/* Background colors */
+.bg-white {
+    background-color: var(--color-white);
+}
+
+.bg-gray-50 {
+    background-color: var(--color-gray-50);
+}
+
+.bg-gray-100 {
+    background-color: var(--color-gray-100);
+}
+
+.bg-rccg-blue {
+    background-color: var(--color-rccg-blue);
+}
+
+.bg-rccg-gold {
+    background-color: var(--color-rccg-gold);
+}
+
+/* Age group backgrounds with light variants */
+.bg-age-nursery {
+    background-color: var(--color-age-nursery-light);
+}
+
+.bg-age-beginners {
+    background-color: var(--color-age-beginners-light);
+}
+
+.bg-age-juniors {
+    background-color: var(--color-age-juniors-light);
+}
+
+.bg-age-intermediates {
+    background-color: var(--color-age-intermediates-light);
+}
+
+.bg-age-seniors {
+    background-color: var(--color-age-seniors-light);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-rccg-blue) 0%, var(--color-rccg-blue-light) 100%);
+    color: var(--color-white);
+    padding: var(--space-16) 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        padding: var(--space-24) 0;
+    }
+}
+
+.hero__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-white);
+    /* WHITE for title */
+    margin-bottom: var(--space-4);
+    line-height: var(--line-height-tight);
+}
+
+@media (min-width: 768px) {
+    .hero__title {
+        font-size: var(--font-size-5xl);
+        margin-bottom: var(--space-6);
+    }
+}
+
+.hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-rccg-gold);
+    /* GOLD for subtitle */
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 768px) {
+    .hero__subtitle {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--space-10);
+    }
+}
+
+.hero__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .hero__ctas {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   VISIBILITY UTILITIES
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .hidden-desktop {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   SHADOW UTILITIES
+   ============================================ */
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.shadow-xl {
+    box-shadow: var(--shadow-xl);
+}
+
+/* ============================================
+   BORDER UTILITIES
+   ============================================ */
+
+.rounded-sm {
+    border-radius: var(--radius-sm);
+}
+
+.rounded-md {
+    border-radius: var(--radius-md);
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.rounded-xl {
+    border-radius: var(--radius-xl);
+}
+
+.rounded-full {
+    border-radius: var(--radius-full);
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================ */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    body {
+        border: 2px solid currentColor;
+    }
+
+    .hero {
+        background: var(--color-black);
+    }
+}
+
+/* ============================================
+   ANIMATIONS - Subtle Micro-interactions
+   WHY: Enhances UX without being distracting
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Animation utilities */
+.animate-fade-in {
+    animation: fadeIn var(--transition-slow) var(--ease-out);
+}
+
+.animate-slide-in {
+    animation: slideInFromLeft var(--transition-slow) var(--ease-out);
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+
+.loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Loading skeleton for content placeholders */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--color-gray-200) 0%,
+            var(--color-gray-100) 50%,
+            var(--color-gray-200) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ============================================
+   PRINT OPTIMIZATION
+   ============================================ */
+
+@media print {
+    .hero {
+        background: none !important;
+        color: var(--color-black) !important;
+        padding: var(--space-8) 0;
+    }
+
+    .hero__title,
+    .hero__subtitle {
+        color: var(--color-black) !important;
+    }
+
+    .no-print,
+    .hero__ctas {
+        display: none !important;
+    }
+
+    /* Ensure content flows properly */
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .section {
+        padding: var(--space-4) 0;
+    }
+}

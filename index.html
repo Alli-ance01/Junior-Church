@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  RCCG Junior Church - Homepage
+  
+  ARCHITECTURE: Semantic HTML5 with progressive enhancement
+  ACCESSIBILITY: WCAG AA compliant, keyboard navigable, screen reader optimized
+  SEO: Complete meta tags, Open Graph, Twitter Cards, structured data
+  
+  LEARNING NOTES:
+  - Every section uses semantic elements (<header>, <nav>, <main>, <article>, <aside>, <footer>)
+  - ARIA landmarks for screen reader navigation
+  - Skip links for keyboard users
+  - Mobile-first responsive design
+  - Progressive enhancement (works without JS, better with JS)
+-->
+
+<head>
+  <!-- ========================================
+       CRITICAL META TAGS
+       ======================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- ========================================
+       SEO - Search Engine Optimization
+       ======================================== -->
+  <title>RCCG Almighty Parish Junior Church - Growing in Grace Together</title>
+  <meta name="description"
+    content="Welcome to RCCG Almighty Parish Junior Church - A vibrant community where children aged 0-19 grow in faith, love, and wisdom. Join our Sunday services and weekly programs.">
+  <meta name="keywords"
+    content="RCCG, Junior Church, Children's Ministry, Sunday School, Christian Education, Lagos, Nigeria, Kids Church">
+  <meta name="author" content="RCCG Almighty Parish">
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical URL (prevents duplicate content issues) -->
+  <link rel="canonical" href="https://juniorchurch.rccgalmighty.org.ng">
+
+  <!-- ========================================
+       OPEN GRAPH - Facebook/LinkedIn Sharing
+       ======================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://juniorchurch.rccgalmighty.org.ng">
+  <meta property="og:title" content="RCCG Almighty Parish Junior Church">
+  <meta property="og:description"
+    content="A vibrant community where children aged 0-19 grow in faith, love, and wisdom. Join us every Sunday!">
+  <meta property="og:image" content="https://juniorchurch.rccgalmighty.org.ng/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RCCG Almighty Parish Junior Church">
+  <meta property="og:locale" content="en_NG">
+
+  <!-- ========================================
+       TWITTER CARDS - Twitter Sharing
+       ======================================== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RCCG Almighty Parish Junior Church">
+  <meta name="twitter:description"
+    content="A vibrant community where children aged 0-19 grow in faith, love, and wisdom.">
+  <meta name="twitter:image" content="https://juniorchurch.rccgalmighty.org.ng/assets/images/twitter-card.jpg">
+
+  <!-- ========================================
+       FAVICON & ICONS
+       ======================================== -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#004080">
+
+  <!-- ========================================
+       FONTS - Google Fonts
+       WHY: Professional typography enhances credibility
+       ======================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- ========================================
+       STYLESHEETS - Order matters!
+       Cache-busting timestamps force reload
+       ======================================== -->
+  <link rel="stylesheet" href="styles/variables.css?v=1734000000">
+  <link rel="stylesheet" href="styles/reset.css?v=1734000000">
+  <link rel="stylesheet" href="styles/main.css?v=1734000000">
+  <link rel="stylesheet" href="styles/components/navigation.css?v=1734000000">
+  <link rel="stylesheet" href="styles/components/buttons.css?v=1734000000">
+  <link rel="stylesheet" href="styles/components/cards.css?v=1734000000">
+  <link rel="stylesheet" href="styles/components/forms.css?v=1734000000">
+</head>
+
+<body>
+  <!-- ========================================
+       SKIP LINK - Accessibility for keyboard users
+       WHY: Lets keyboard users skip navigation and jump to main content
+       ======================================== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================
+       HEADER & NAVIGATION
+       ARIA: banner landmark
+       ======================================== -->
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__container">
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo" aria-label="RCCG Junior Church Home">
+          <span>RCCG Junior Church</span>
+        </a>
+
+        <!-- Mobile menu toggle (hamburger) -->
+        <button class="nav__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-menu"
+          id="nav-toggle">
+          <span class="nav__toggle-line"></span>
+          <span class="nav__toggle-line"></span>
+          <span class="nav__toggle-line"></span>
+        </button>
+
+        <!-- Navigation menu -->
+        <ul class="nav__menu" id="main-menu">
+          <li><a href="index.html" class="nav__item nav__item--active" aria-current="page">Home</a></li>
+          <li><a href="pages/about.html" class="nav__item">About</a></li>
+          <li><a href="pages/services.html" class="nav__item">Services</a></li>
+          <li><a href="pages/departments.html" class="nav__item">Departments</a></li>
+          <li><a href="pages/events.html" class="nav__item">Events</a></li>
+          <li><a href="pages/resources.html" class="nav__item">Resources</a></li>
+          <li><a href="pages/gallery.html" class="nav__item">Gallery</a></li>
+          <li><a href="pages/contact.html" class="nav__item">Contact</a></li>
+        </ul>
+
+        <!-- Mobile menu backdrop (click to close) -->
+        <div class="nav__backdrop" id="nav-backdrop" aria-hidden="true"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================
+       MAIN CONTENT
+       ARIA: main landmark
+       ID: For skip link target
+       ======================================== -->
+  <main id="main-content" role="main">
+
+    <!-- ========================================
+         HERO SECTION
+         PURPOSE: First impression, clear value proposition
+         ======================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero__title">
+          Growing in Grace Together
+        </h1>
+        <p class="hero__subtitle">
+          Welcome to RCCG Almighty Parish Junior Church - Where every child discovers God's love and purpose
+        </p>
+        <div class="hero__ctas">
+          <a href="#age-groups" class="btn btn--secondary btn--lg">Find Your Age Group</a>
+          <a href="#upcoming-events" class="btn btn--primary btn--lg">Upcoming Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         AGE GROUPS SECTION
+         PURPOSE: Quick navigation for parents/children
+         WHY: 6 years old thinks differently than 16 year old
+         ======================================== -->
+    <section id="age-groups" class="section" aria-labelledby="age-groups-title">
+      <div class="container">
+        <h2 id="age-groups-title" class="text-center mb-6">Our Departments</h2>
+        <p class="text-center text-gray-600 mb-8" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+          We have specially designed programs for every age group, ensuring age-appropriate teaching and activities that
+          speak to each developmental stage.
+        </p>
+
+        <!-- Age group cards grid -->
+        <div class="grid grid--auto-fit gap-lg">
+
+          <!-- Nursery (0-5) -->
+          <a href="pages/departments.html#nursery" class="card card--nursery card--clickable"
+            aria-label="Nursery Department - Ages 0 to 5">
+            <div class="card__image-container">
+              <img src="assets/images/placeholder.svg" alt="Happy toddlers playing in nursery class" class="card__image"
+                loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Nursery</h3>
+              <p class="card__subtitle">Ages 0-5</p>
+              <p class="card__text">
+                A safe, nurturing environment where our youngest members learn about God's love through stories, songs,
+                and play.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="btn btn--nursery btn--sm">Learn More</span>
+            </div>
+          </a>
+
+          <!-- Beginners (6-8) -->
+          <a href="pages/departments.html#beginners" class="card card--beginners card--clickable"
+            aria-label="Beginners Department - Ages 6 to 8">
+            <div class="card__image-container">
+              <img src="assets/images/placeholder.svg" alt="Children aged 6-8 in Bible study class" class="card__image"
+                loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Beginners</h3>
+              <p class="card__subtitle">Ages 6-8</p>
+              <p class="card__text">
+                Energetic lessons filled with biblical stories, creative activities, and foundational scripture
+                memorization.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="btn btn--beginners btn--sm">Learn More</span>
+            </div>
+          </a>
+
+          <!-- Juniors (9-12) -->
+          <a href="pages/departments.html#juniors" class="card card--juniors card--clickable"
+            aria-label="Juniors Department - Ages 9 to 12">
+            <div class="card__image-container">
+              <img src="assets/images/placeholder.svg" alt="Preteens engaged in group Bible discussion"
+                class="card__image" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Juniors</h3>
+              <p class="card__subtitle">Ages 9-12</p>
+              <p class="card__text">
+                Interactive Bible studies, character development, and practical application of God's Word to daily life.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="btn btn--juniors btn--sm">Learn More</span>
+            </div>
+          </a>
+
+          <!-- Intermediates (13-15) -->
+          <a href="pages/departments.html#intermediates" class="card card--intermediates card--clickable"
+            aria-label="Intermediates Department - Ages 13 to 15">
+            <div class="card__image-container">
+              <img src="assets/images/placeholder.svg" alt="Teenagers in worship and prayer session" class="card__image"
+                loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Intermediates</h3>
+              <p class="card__subtitle">Ages 13-15</p>
+              <p class="card__text">
+                Navigating teenage years with faith - addressing real issues with biblical wisdom and peer support.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="btn btn--intermediates btn--sm">Learn More</span>
+            </div>
+          </a>
+
+          <!-- Seniors (16-19) -->
+          <a href="pages/departments.html#seniors" class="card card--seniors card--clickable"
+            aria-label="Seniors Department - Ages 16 to 19">
+            <div class="card__image-container">
+              <img src="assets/images/placeholder.svg" alt="Young adults in leadership training" class="card__image"
+                loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Seniors</h3>
+              <p class="card__subtitle">Ages 16-19</p>
+              <p class="card__text">
+                Leadership development, deeper theological study, and preparation for adult Christian life and service.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="btn btn--seniors btn--sm">Learn More</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         UPCOMING EVENTS SECTION
+         PURPOSE: Keep community informed and engaged
+         NOTE: Content loaded dynamically from data/events.json
+         ======================================== -->
+    <section id="upcoming-events" class="section" aria-labelledby="events-title">
+      <div class="container">
+        <div class="flex flex--between mb-8">
+          <div>
+            <h2 id="events-title" class="mb-3">Upcoming Events</h2>
+            <p class="text-gray-600">Join us for these exciting activities and programs</p>
+          </div>
+          <a href="pages/events.html" class="btn btn--outline hidden-mobile">View All Events</a>
+        </div>
+
+        <!-- Events grid (populated by JavaScript from data/events.json) -->
+        <div id="events-container" class="grid grid--3 gap-lg" role="list">
+          <!-- Loading skeletons (shown while fetching data) -->
+          <div class="card card--event card--skeleton" aria-label="Loading event...">
+            <div class="card__image-container"></div>
+            <div class="card__body">
+              <div class="card__title"></div>
+              <div class="card__text"></div>
+            </div>
+          </div>
+          <div class="card card--event card--skeleton hidden-mobile" aria-label="Loading event...">
+            <div class="card__image-container"></div>
+            <div class="card__body">
+              <div class="card__title"></div>
+              <div class="card__text"></div>
+            </div>
+          </div>
+          <div class="card card--event card--skeleton hidden-mobile" aria-label="Loading event...">
+            <div class="card__image-container"></div>
+            <div class="card__body">
+              <div class="card__title"></div>
+              <div class="card__text"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error message container (shown if loading fails) -->
+        <div id="events-error" class="hidden" role="alert" aria-live="polite">
+          <p class="text-center text-error">Unable to load events. Please refresh the page or try again later.</p>
+        </div>
+
+        <!-- Mobile: View all events button -->
+        <div class="text-center mt-8 hidden-desktop">
+          <a href="pages/events.html" class="btn btn--outline btn--full">View All Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         ANNOUNCEMENTS SECTION
+         PURPOSE: Quick updates, reminders, urgent info
+         ======================================== -->
+    <section class="section bg-rccg-blue text-white" aria-labelledby="announcements-title">
+      <div class="container">
+        <h2 id="announcements-title" class="text-center mb-6" style="color: #FFFFFF;">Latest Announcements
+        </h2>
+
+        <div class="grid grid--2 gap-lg">
+          <article class="p-6 bg-white bg-opacity-10 rounded-lg">
+            <h3 class="text-xl font-bold mb-3" style="color: #FFFFFF;">📚 New Curriculum Starting</h3>
+            <p class="mb-3">We're excited to announce a new Bible curriculum focusing on character development and
+              practical Christian living, starting next month!</p>
+            <time datetime="2025-01-01" class="text-sm" style="color: var(--color-rccg-gold-light);">January 1,
+              2025</time>
+          </article>
+
+          <article class="p-6 bg-white bg-opacity-10 rounded-lg">
+            <h3 class="text-xl font-bold mb-3" style="color: #FFFFFF;">🎉 End of Year Celebration</h3>
+            <p class="mb-3">Join us for our annual End of Year Celebration with drama presentations, award ceremonies,
+              and refreshments for all!</p>
+            <time datetime="2025-12-14" class="text-sm" style="color: var(--color-rccg-gold-light);">December 14,
+              2025</time>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CALL TO ACTION SECTION
+         PURPOSE: Encourage first-time visitors to connect
+         ======================================== -->
+    <section class="section text-center" aria-labelledby="cta-title">
+      <div class="container" style="max-width: 700px;">
+        <h2 id="cta-title" class="mb-4">First Time Visiting?</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          We'd love to welcome you and your family! Our friendly team is ready to help you get started and answer any
+          questions you may have.
+        </p>
+        <div class="btn-group">
+          <a href="pages/contact.html" class="btn btn--primary btn--lg">Get in Touch</a>
+          <a href="pages/about.html" class="btn btn--ghost btn--lg">Learn More About Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================
+       FOOTER
+       ARIA: contentinfo landmark
+       ======================================== -->
+  <footer class="section bg-gray-800 text-white" role="contentinfo">
+    <div class="container">
+      <div class="grid grid--4 gap-lg mb-8">
+
+        <!-- Column 1: Quick Links -->
+        <div>
+          <h3 class="text-lg font-bold mb-4" style="color: #FFD700;">Quick Links</h3>
+          <ul class="flex flex--column gap-sm">
+            <li><a href="index.html" class="text-white hover:text-rccg-gold">Home</a></li>
+            <li><a href="pages/about.html" class="text-white hover:text-rccg-gold">About Us</a></li>
+            <li><a href="pages/services.html" class="text-white hover:text-rccg-gold">Service Times</a></li>
+            <li><a href="pages/events.html" class="text-white hover:text-rccg-gold">Events</a></li>
+            <li><a href="pages/contact.html" class="text-white hover:text-rccg-gold">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Departments -->
+        <div>
+          <h3 class="text-lg font-bold mb-4" style="color: #FFD700;">Departments</h3>
+          <ul class="flex flex--column gap-sm">
+            <li><a href="pages/departments.html#nursery" class="text-white hover:text-rccg-gold">Nursery (0-5)</a></li>
+            <li><a href="pages/departments.html#beginners" class="text-white hover:text-rccg-gold">Beginners (6-8)</a>
+            </li>
+            <li><a href="pages/departments.html#juniors" class="text-white hover:text-rccg-gold">Juniors (9-12)</a></li>
+            <li><a href="pages/departments.html#intermediates" class="text-white hover:text-rccg-gold">Intermediates
+                (13-15)</a></li>
+            <li><a href="pages/departments.html#seniors" class="text-white hover:text-rccg-gold">Seniors (16-19)</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Connect -->
+        <div>
+          <h3 class="text-lg font-bold mb-4" style="color: #FFD700;">Connect With Us</h3>
+          <ul class="flex flex--column gap-sm">
+            <li><a href="https://facebook.com/rccgalmighty" class="text-white hover:text-rccg-gold" target="_blank"
+                rel="noopener">Facebook</a></li>
+            <li><a href="https://instagram.com/rccgalmighty" class="text-white hover:text-rccg-gold" target="_blank"
+                rel="noopener">Instagram</a></li>
+            <li><a href="https://twitter.com/rccgalmighty" class="text-white hover:text-rccg-gold" target="_blank"
+                rel="noopener">Twitter</a></li>
+            <li><a href="https://youtube.com/rccgalmighty" class="text-white hover:text-rccg-gold" target="_blank"
+                rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact Info -->
+        <div>
+          <h3 class="text-lg font-bold mb-4" style="color: #FFD700;">Contact Info</h3>
+          <address class="not-italic text-sm">
+            <p class="mb-3">RCCG Almighty Parish<br>Lagos, Nigeria</p>
+            <p class="mb-2">
+              <strong>Email:</strong><br>
+              <a href="mailto:juniorchurch@rccgalmighty.org.ng"
+                class="text-white hover:text-rccg-gold">juniorchurch@rccgalmighty.org.ng</a>
+            </p>
+            <p>
+              <strong>Phone:</strong><br>
+              <a href="tel:+2341234567890" class="text-white hover:text-rccg-gold">+234 123 456 7890</a>
+            </p>
+          </address>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-6 border-t-2" style="border-color: var(--color-gray-700); text-align: center;">
+        <p class="text-sm text-gray-400">
+          &copy; <span id="current-year">2025</span> RCCG Almighty Parish Junior Church. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       JAVASCRIPT - Progressive Enhancement
+       WHY: Core functionality in separate modules
+       ======================================== -->
+  <script src="scripts/main.js" defer></script>
+  <script src="scripts/modules/navigation.js" defer></script>
+  <script src="scripts/modules/content-loader.js" defer></script>
+  <script src="scripts/modules/error-handler.js" defer></script>
+
+  <!-- ========================================
+       ANALYTICS - Google Analytics 4
+       NOTE: Add your GA4 measurement ID here
+       ======================================== -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', {
+      'anonymize_ip': true,  // Privacy-conscious
+      'cookie_flags': 'SameSite=None;Secure'
+    });
+  </script> -->
+
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+/**
+ * RCCG Junior Church - Navigation Component
+ * 
+ * ARCHITECTURE: Mobile-first responsive navigation
+ * PATTERN: Hamburger menu (mobile) → Horizontal nav (desktop)
+ * ACCESSIBILITY: Full keyboard support, ARIA labels, focus management
+ * 
+ * BEM STRUCTURE:
+ * .nav (block)
+ * .nav__container, .nav__logo, .nav__menu, .nav__item (elements)
+ * .nav__item--active (modifier)
+ */
+
+/* ============================================
+   NAV CONTAINER - Fixed Header
+   ============================================ */
+
+.nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    z-index: var(--z-sticky);
+    transition: box-shadow var(--transition-base);
+}
+
+.nav--scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+.nav__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-4);
+    max-width: var(--container-xl);
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .nav__container {
+        padding: var(--space-4) var(--space-6);
+    }
+}
+
+@media (min-width: 1024px) {
+    .nav__container {
+        padding: var(--space-4) var(--space-8);
+    }
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-rccg-blue);
+    text-decoration: none;
+    z-index: calc(var(--z-sticky) + 10);
+}
+
+.nav__logo-image {
+    height: 40px;
+    width: auto;
+}
+
+@media (min-width: 768px) {
+    .nav__logo {
+        font-size: var(--font-size-2xl);
+    }
+
+    .nav__logo-image {
+        height: 48px;
+    }
+}
+
+/* ============================================
+   MOBILE MENU TOGGLE (Hamburger)
+   WHY: Standard mobile pattern, accessible
+   ============================================ */
+
+.nav__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: calc(var(--z-sticky) + 10);
+    position: relative;
+}
+
+.nav__toggle:focus-visible {
+    outline: var(--focus-outline-width) solid var(--color-rccg-blue);
+    outline-offset: var(--focus-outline-offset);
+}
+
+/* Hamburger lines */
+.nav__toggle-line {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-rccg-blue);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-base);
+    transform-origin: center;
+}
+
+/* Animated X when menu is open */
+.nav__toggle--active .nav__toggle-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.nav__toggle--active .nav__toggle-line:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__toggle--active .nav__toggle-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Hide toggle on desktop */
+@media (min-width: 768px) {
+    .nav__toggle {
+        display: none;
+    }
+}
+
+/* ============================================
+   NAVIGATION MENU
+   ============================================ */
+
+.nav__menu {
+    /* Mobile: Slide-in overlay */
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 80%;
+    max-width: 300px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-xl);
+    padding: var(--space-20) var(--space-6) var(--space-6);
+
+    /* Transform off-screen */
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+
+    /* Flexbox for vertical layout */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    overflow-y: auto;
+}
+
+/* Menu open state */
+.nav__menu--active {
+    transform: translateX(0);
+}
+
+/* Desktop: Horizontal layout */
+@media (min-width: 768px) {
+    .nav__menu {
+        position: static;
+        height: auto;
+        width: auto;
+        max-width: none;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        transform: translateX(0);
+        flex-direction: row;
+        gap: var(--space-2);
+        overflow-y: visible;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nav__menu {
+        gap: var(--space-4);
+    }
+}
+
+/* ============================================
+   MENU ITEMS
+   ============================================ */
+
+.nav__item {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-black);
+    /* FIXED: Black for visibility on white */
+    text-decoration: none;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    display: block;
+
+    /* Ensure accessibility */
+    min-height: var(--touch-target-min);
+    display: flex;
+    align-items: center;
+}
+
+.nav__item:hover {
+    background-color: var(--color-rccg-blue);
+    /* Blue background on hover */
+    color: var(--color-white);
+    /* White text on hover */
+    text-decoration: none;
+}
+
+.nav__item:focus-visible {
+    outline: var(--focus-outline-width) solid var(--color-rccg-blue);
+    outline-offset: 2px;
+}
+
+/* Active page indicator - white on blue by default */
+.nav__item--active {
+    background-color: var(--color-rccg-blue);
+    /* Blue background */
+    color: var(--color-white);
+    /* White text */
+    font-weight: var(--font-weight-semibold);
+}
+
+.nav__item--active:hover {
+    background-color: var(--color-rccg-blue-dark);
+    color: var(--color-white);
+}
+
+/* Desktop adjustments */
+@media (min-width: 768px) {
+    .nav__item {
+        min-height: auto;
+        padding: var(--space-2) var(--space-3);
+    }
+}
+
+/* ============================================
+   MOBILE MENU BACKDROP
+   WHY: Click outside to close, visual focus
+   ============================================ */
+
+.nav__backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-sticky) - 1);
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.nav__backdrop--active {
+    display: block;
+    opacity: 1;
+}
+
+/* Hidden on desktop */
+@media (min-width: 768px) {
+    .nav__backdrop {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .nav {
+        position: static;
+        box-shadow: none;
+        border-bottom: 2px solid var(--color-gray-300);
+    }
+
+    .nav__toggle,
+    .nav__backdrop {
+        display: none !important;
+    }
+
+    .nav__menu {
+        display: none !important;
+    }
+
+    .nav__logo {
+        color: var(--color-black);
+    }
+}
