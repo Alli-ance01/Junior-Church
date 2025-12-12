@@ -321,10 +321,9 @@ start http://localhost:8000
 
 ## 📞 Support
 
-### Technical Issues
-- **Developer:** [Your Name]
-- **Email:** tech@rccgalmighty.org.ng
-- **Phone:** [Your Phone]
+### For Church Members
+- **Email:** juniorchurch@rccgalmighty.org.ng
+- **Phone:** Contact church office for assistance
 
 ### Content Updates
 - See **[CONTENT-GUIDE.md](CONTENT-GUIDE.md)**
